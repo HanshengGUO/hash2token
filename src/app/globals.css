@@ -1,26 +1,256 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Semantic palette. Every text/background pairing used in the UI is checked
+ * against WCAG AA (4.5:1) for 13px text, in both themes.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f8f6;
+  --foreground: #111318;
+  --card: #ffffff;
+  --card-foreground: #111318;
+  --popover: #ffffff;
+  --popover-foreground: #111318;
+  --primary: #0052ff;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2ee;
+  --secondary-foreground: #1e232c;
+  --muted: #f3f3ef;
+  --muted-foreground: #5a606d;
+  --accent: #eef4ff;
+  --accent-foreground: #0047db;
+  --destructive: #c8284b;
+  --destructive-foreground: #ffffff;
+  --success: #0a7f52;
+  --success-foreground: #ffffff;
+  --warning: #9a5a06;
+  --warning-foreground: #ffffff;
+  --link: #0052ff;
+  --border: #e5e5df;
+  --input: #d4d4cc;
+  --ring: #0052ff;
+  --segment: #ffffff;
+  --terminal: #0d1016;
+  --frame-shadow: 0 1px 2px rgba(17, 19, 24, 0.04);
+  --popover-shadow: 0 16px 40px -12px rgba(17, 19, 24, 0.22), 0 2px 6px rgba(17, 19, 24, 0.06);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #0a0b0e;
+  --foreground: #f4f5f7;
+  --card: #111318;
+  --card-foreground: #f4f5f7;
+  --popover: #171a21;
+  --popover-foreground: #f4f5f7;
+  --primary: #2b6bff;
+  --primary-foreground: #ffffff;
+  --secondary: #181b22;
+  --secondary-foreground: #e5e7eb;
+  --muted: #161921;
+  --muted-foreground: #9aa0ac;
+  --accent: #13203b;
+  --accent-foreground: #8fb4ff;
+  --destructive: #f0506f;
+  --destructive-foreground: #1d0208;
+  --success: #1fbf80;
+  --success-foreground: #04170f;
+  --warning: #e8a33d;
+  --warning-foreground: #1f1302;
+  --link: #7aa7ff;
+  --border: #23262f;
+  --input: #323644;
+  --ring: #4d82ff;
+  --segment: #272b35;
+  --terminal: #0b0d11;
+  --frame-shadow: 0 0 #0000;
+  --popover-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.02);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-link: var(--link);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-segment: var(--segment);
+  --color-terminal: var(--terminal);
+  --shadow-frame: var(--frame-shadow);
+  --shadow-popover: var(--popover-shadow);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-fade-out: fade-out 120ms ease-in forwards;
+  --animate-dialog-in: dialog-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-dialog-out: dialog-out 140ms ease-in forwards;
+  --animate-pop-in: pop-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-toast-in: toast-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-toast-timer: toast-timer 5500ms linear forwards;
+  --animate-live: live 2s ease-in-out infinite;
+  --animate-caret: caret 1.05s steps(1) infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes dialog-in {
+    from { opacity: 0; scale: 0.97; }
+    to { opacity: 1; scale: 1; }
+  }
+  @keyframes dialog-out {
+    from { opacity: 1; scale: 1; }
+    to { opacity: 0; scale: 0.98; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; translate: 0 -4px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; translate: 0 10px; scale: 0.98; }
+    to { opacity: 1; translate: 0 0; scale: 1; }
+  }
+  @keyframes toast-timer {
+    from { scale: 1 1; }
+    to { scale: 0 1; }
+  }
+  @keyframes live {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes caret {
+    50% { opacity: 0; }
   }
 }
 
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+/* Tabular figures keep prices, sizes and balances aligned in columns. */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Monospace is reserved for code, CLI commands, API keys and tx hashes. */
+.font-mono-code {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 126, 138, 0.28);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(120, 126, 138, 0.5);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
